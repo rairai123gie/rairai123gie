@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raifer Aquino | STEM Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#03101f;color:white;min-height:100vh}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 6%;background:#041426;border-bottom:1px solid #113;
+}
+.logo{font-weight:700;font-size:1rem;letter-spacing:.5px}
+nav ul{display:flex;gap:10px;list-style:none}
+nav ul li button{
+  background:none;border:none;color:white;cursor:pointer;
+  font-size:.9rem;padding:8px 14px;border-radius:8px;
+  transition:background .2s,color .2s;
+}
+nav ul li button:hover{background:#112240}
+nav ul li button.active{background:#2563eb;color:white}
+nav ul li button.contact-btn{background:#2563eb;padding:8px 16px;border-radius:8px}
+nav ul li button.contact-btn:hover{background:#1d4ed8}
+nav ul li button.contact-btn.active{background:#1d4ed8}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:70px;min-height:100vh;animation:fadeIn .35s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HOME ── */
+#home{
+  display:none;padding-top:70px;
+  background:linear-gradient(135deg,#02101f,#0a3475);
+}
+#home.active{display:grid;grid-template-columns:1.2fr 1fr;min-height:100vh;padding-top:70px}
+.hero-left{padding:6% 6% 6% 6%;display:flex;flex-direction:column;justify-content:center}
+.hero-left h3{font-size:1.1rem;color:#94a3b8;margin-bottom:8px}
+.hero-left h1{font-size:4.5rem;text-transform:uppercase;line-height:1.05}
+.hero-left h2{color:#3b82f6;margin:12px 0;font-size:1.6rem}
+.hero-left p{color:#94a3b8;line-height:1.6;max-width:440px;margin-bottom:24px}
+.traits{display:flex;gap:16px;margin:20px 0;flex-wrap:wrap}
+.traits div{background:rgba(37,99,235,.2);border:1px solid #2563eb;padding:8px 18px;border-radius:20px;font-size:.85rem}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{
+  display:inline-block;background:#2563eb;color:white;
+  padding:13px 20px;border-radius:10px;border:none;cursor:pointer;
+  font-size:.95rem;text-decoration:none;transition:background .2s;
+}
+.btn:hover{background:#1d4ed8}
+.btn.outline{background:transparent;border:1px solid white}
+.btn.outline:hover{background:rgba(255,255,255,.08)}
+.hero-right{display:flex;align-items:center;justify-content:center;padding:40px}
+.portrait{width:360px;height:480px;border-radius:25px;object-fit:cover;border:3px solid rgba(255,255,255,.12)}
+
+/* ── PANELS ── */
+.panel{padding:70px 6%}
+.panel h2{font-size:2rem;margin-bottom:30px;padding-bottom:14px;border-bottom:2px solid #113}
+
+/* ── ABOUT ── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:24px}
+.card{background:#0a203d;padding:25px;border-radius:18px;border:1px solid rgba(255,255,255,.08)}
+.card h3{margin-bottom:10px;color:#3b82f6}
+
+/* ── RESUME ── */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+
+/* ── PROJECTS ── */
+.project-card{
+  margin-bottom:24px;padding:24px;
+  border:1px solid #2f7cff;border-radius:14px;background:#060f1e;
+}
+.project-card h3{color:#3b82f6;margin-bottom:10px}
+.project-card a{color:#60a5fa;text-decoration:none}
+.project-card a:hover{text-decoration:underline}
+.project-card p{color:#94a3b8;line-height:1.6;margin-top:6px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+details summary{cursor:pointer;font-weight:bold;color:#4a90d9;margin-top:12px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:12px;border-radius:8px;overflow:auto;font-size:11px;margin-top:8px;max-height:280px;white-space:pre-wrap}
+
+/* ── GALLERY ── */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.photo{background:#0a203d;border-radius:18px;border:1px solid rgba(255,255,255,.08);height:220px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:17px;transition:transform .3s}
+.photo:hover img{transform:scale(1.05)}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:40px;background:#020b14;margin-top:40px}
+footer h3{font-size:1.3rem;margin-bottom:6px}
+footer p{color:#94a3b8}
+
+/* ── CONTACT PAGE ── */
+.contact-info{max-width:600px}
+.contact-info p{color:#94a3b8;line-height:1.7;margin-bottom:20px}
+
+@media(max-width:900px){
+  #home.active{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left h1{font-size:3rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">RA | RAIFER AQUINO</div>
+  <ul>
+    <li><button onclick="showPage('home')" id="btn-home" class="active">Home</button></li>
+    <li><button onclick="showPage('about')" id="btn-about">About Me</button></li>
+    <li><button onclick="showPage('resume')" id="btn-resume">Resume</button></li>
+    <li><button onclick="showPage('projects')" id="btn-projects">STEM Projects</button></li>
+    <li><button onclick="showPage('gallery')" id="btn-gallery">Photos</button></li>
+    <li><button onclick="showPage('contact')" id="btn-contact" class="contact-btn">Contact</button></li>
+  </ul>
+</nav>
+
+<!-- ── PAGE: HOME ── -->
+<div id="home" class="page active">
+  <div class="hero-left">
+    <h3>Hi, I'm</h3>
+    <h1>Raifer Aquino</h1>
+    <h2>Aspiring STEM Professional</h2>
+    <p>A motivated high school student passionate about STEM, leadership and making a positive impact.</p>
+    <div class="traits">
+      <div>Leader</div><div>Communicator</div><div>Perseverant</div>
+    </div>
+    <div class="hero-buttons">
+      <button class="btn" onclick="showPage('about')">Explore My Journey</button>
+      <button class="btn outline" onclick="showPage('resume')">View Resume</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="portrait" src="images/hero-portrait.png" alt="Raifer Aquino">
+  </div>
+</div>
+
+<!-- ── PAGE: ABOUT ── -->
+<div id="about" class="page">
+  <div class="panel">
+    <h2>About Me</h2>
+    <p style="color:#94a3b8;line-height:1.7;max-width:700px;margin-bottom:30px">
+      Brooke High School student focused on STEM, robotics, leadership, cross country, and community service.
+      I'm passionate about using technology to solve real-world problems and developing the skills to become
+      a future STEM professional.
+    </p>
+    <div class="stats">
+      <div class="card">
+        <h3>🏫 School</h3>
+        <p>Brooke High School</p>
+      </div>
+      <div class="card">
+        <h3>🎓 Class</h3>
+        <p>2028</p>
+      </div>
+      <div class="card">
+        <h3>📊 GPA</h3>
+        <p>3.55 Weighted</p>
+      </div>
+      <div class="card">
+        <h3>📍 Location</h3>
+        <p>Boston, MA</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: RESUME ── -->
+<div id="resume" class="page">
+  <div class="panel">
+    <h2>Resume Highlights</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>Education</h3>
+        <p>Brooke High School<br>Class of 2028<br>GPA: 3.55 Weighted</p>
+      </div>
+      <div class="card">
+        <h3>Leadership</h3>
+        <p>C5 Crossroads Program</p>
+        <img src="images/gallery4.jpg" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin:12px 0">
+        <p>Community Service</p>
+      </div>
+      <div class="card">
+        <h3>Activities</h3>
+        <p>🤖 Robotics Team<br><br>🏃 Cross Country<br><br>🌍 Community Service (40+ hrs)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: PROJECTS ── -->
+<div id="projects" class="page">
+  <div class="panel">
+    <h2>STEM Projects &amp; Activities</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>🎢 Roller Coaster Finder</h3>
+        <p>AP CSP Create Task that helps users find roller coasters by height, inversions, speed, country, and region.</p>
+        <p style="margin-top:14px"><a href="https://academy.cs.cmu.edu/sharing/tomatoSquirrel967059" target="_blank">→ Open Roller Coaster Finder</a></p>
+      </div>
+
+      <div class="project-card">
+        <h3>🎮 Pac-Man Game</h3>
+        <p>Built a fully playable Pac-Man game in Python. Features wall collision, ghost AI, a lives system, point tracking, win/loss screens, and a secret cheat code to slow the ghosts.</p>
+        <details style="margin-top:12px">
+          <summary>View Source Code</summary>
+          <pre><code>#pac makes the pacman
+#wall makes the blue walls
+#counter shows the amount of points on the screen
+#ch1-6 makes all of the small collectible balls
+#deaths is amount of lives left
+#bad1 and bad2 makes the ghosts (big balls)
+#end makes the screen when you lose
+
+Rect(0,0,400,400,fill="green")
+pac=Group(Circle(200,200,50,fill="yellow"),
+  RegularPolygon(167,200,35,3,fill="green",rotateAngle=90))
+pac.width=39
+pac.height=39
+
+# walls, collectibles, ghosts set up...
+bad1=Circle(350,370,20,fill="orange")
+bad2=Circle(50,370,20,fill="orange")
+bad1.speedX=3
+bad2.speedX=3
+
+def onStep():
+    # collision detection for walls & ghosts
+    # ghost bouncing movement
+    # win/loss screen logic
+    # wrap-around edges
+
+def onKeyHold(key):
+    # arrow keys move Pac-Man
+    # "1" restarts the game
+    # R+G+B = secret cheat (slows ghosts!)</code></pre>
+        </details>
+      </div>
+
+      <div class="project-card">
+        <h3>🤖 Robotics Competition</h3>
+        <img src="images/gallery2.jpg" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin:10px 0">
+        <p>Built and programmed robots to compete in team challenges, applying engineering and coding skills.</p>
+      </div>
+
+      <div class="project-card">
+        <h3>🌟 Leadership Development</h3>
+        <img src="images/gallery5.jpg" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin:10px 0">
+        <p>Developed teamwork and leadership skills through the C5 Crossroads Program and school activities.</p>
+      </div>
+
+      <div class="project-card">
+        <h3>🤝 Community Service</h3>
+        <p>Completed 40+ hours of community service, contributing to local initiatives and giving back to the Boston community.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: GALLERY ── -->
+<div id="gallery" class="page">
+  <div class="panel">
+    <h2>Photo Gallery</h2>
+    <div class="gallery">
+      <div class="photo"><img src="images/gallery1.jpg" alt="Photo 1"></div>
+      <div class="photo"><img src="images/gallery2.jpg" alt="Photo 2"></div>
+      <div class="photo"><img src="images/gallery3.jpg" alt="Photo 3"></div>
+      <div class="photo"><img src="images/gallery4.jpg" alt="Photo 4"></div>
+      <div class="photo"><img src="images/gallery5.jpg" alt="Photo 5"></div>
+      <div class="photo"><img src="images/gallery6.jpg" alt="Photo 6"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: CONTACT ── -->
+<div id="contact" class="page">
+  <div class="panel">
+    <h2>Contact</h2>
+    <div class="contact-info">
+      <p>I'm always open to connecting with fellow STEM enthusiasts, mentors, and organizations.
+        Feel free to reach out!</p>
+      <div class="card" style="max-width:400px">
+        <h3>Raifer Aquino</h3>
+        <p style="margin-top:10px;color:#94a3b8">Aspiring STEM Professional</p>
+        <p style="margin-top:8px;color:#94a3b8">📍 Boston, MA</p>
+        <p style="margin-top:8px;color:#94a3b8">🏫 Brooke High School · Class of 2028</p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <h3>Raifer Aquino</h3>
+    <p>Aspiring STEM Professional</p>
+  </footer>
+</div>
+
+<script>
+function showPage(id) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Remove active from all buttons
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+
+  // Show selected page
+  document.getElementById(id).classList.add('active');
+  // Highlight active button
+  document.getElementById('btn-' + id).classList.add('active');
+
+  // Scroll to top
+  window.scrollTo(0, 0);
+}
+
+// Fix: home page needs special grid layout
+const homeStyle = document.createElement('style');
+homeStyle.textContent = `
+  #home.active {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #02101f, #0a3475);
+    padding-top: 70px;
+  }
+  @media(max-width:900px){
+    #home.active { grid-template-columns: 1fr; }
+  }
+`;
+document.head.appendChild(homeStyle);
+</script>
+</body>
+</html>
